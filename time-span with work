@@ -1,0 +1,203 @@
+1. 1995 — PIR is introduced: Chor, Goldreich, Kushilevitz and Sudan (CGKS)
+   
+   They formulate the multi-server PIR problem: several non-colluding servers hold identical copies of a database, and a user retrieves one bit without revealing its index to any individual server.
+   
+   They also establish the important single-server information-theoretic obstacle: with perfect privacy, a single server must effectively send the whole database. Their two-server construction achieves \(O(n^{1/3})\) communication, where \(n\) is the database size. 
+   people.seas.harvard.edu+1
+2. 1997 — Computational single-server PIR
+   
+   Kushilevitz and Ostrovsky show that a single server can support sublinear communication if privacy is based on a computational hardness assumption rather than information-theoretic privacy.
+   
+   This creates a second major direction: instead of requiring privacy against an all-powerful server, assume the server cannot feasibly break a cryptographic assumption. 
+   Springer Nature Link+1
+3. Late 1990s–early 2000s — Better multi-server communication protocols
+   
+   Researchers improve the communication complexity of information-theoretic PIR. The goal is to make the communication grow more slowly as the database gets larger.
+   
+   For example, the line of work leading to the Beimel–Ishai–Kushilevitz–Raymond (BIKR) result improves the dependence on the number of servers. This is also where connections to locally decodable codes (LDCs) become important. 
+   cs.bgu.ac.il+1
+4. 2000s — PIR and locally decodable codes become closely connected
+   
+   An LDC lets a decoder recover a particular message symbol by querying only a few positions of an encoded word, even if some positions are corrupted.
+   
+   Researchers discover that LDC constructions can be used to build efficient PIR protocols. This gives PIR researchers a powerful new source of constructions and lower-bound techniques.
+   
+   The focus is no longer only on designing clever query patterns; it also becomes a question about what kinds of error-correcting codes are possible. 
+   Springer Nature Link+1
+5. 2008–2009 — Major improvements through LDC-based constructions
+   
+   Yekhanin (2008) gives a three-query LDC construction of subexponential length under a number-theoretic conjecture. Efremenko (2009) removes that conjecture and obtains a three-server PIR construction with subpolynomial communication.
+   
+   This is a major breakthrough in the communication-complexity line. 
+   Springer Nature Link
+6. 2017 — Exact PIR capacity for replicated databases: Sun and Jafar
+   
+   The question changes from finding increasingly efficient constructions to determining the exact information-theoretic limit.
+   
+   For \(N\) replicated, non-colluding databases and \(M\) messages, they establish:
+   \[
+   C=\frac{1}{1+\frac1N+\cdots+\frac1{N^{M-1}}}.
+   \]
+   
+   This says exactly how much of the downloaded data can be useful, and their construction achieves that limit.
+7. 2018 — Capacity for MDS-coded databases: Banawan and Ulukus
+   
+   The storage model is generalized: databases need not store identical full copies. They can store coded pieces of the messages using an MDS code.
+   
+   The capacity becomes:
+   \[
+   C=\frac{1}{1+\frac KN+\cdots+
+   \left(\frac KN\right)^{M-1}},
+   \]
+   
+   under the paper's non-mixing MDS-code assumptions.
+2. What exactly happened in between?
+Let's unpack the major intellectual developments, because these are particularly relevant to your survey.
+A. Researchers first improved the communication cost
+The original CGKS result gave a two-server scheme with communication complexity \(O(n^{1/3})\).
+
+Researchers then tried to improve the exponent.
+
+For a database of \(n\) bits, compare:
+Communication	Meaning
+\(O(n)\)	Download the whole database
+\(O(n^{1/3})\)	Sublinear communication
+\(O(n^{1/4})\)	Better asymptotic communication
+\(n^{o(1)}\)	Subpolynomial communication
+
+Important results included:
+- Ambainis (1997): Improved multi-server PIR constructions.
+- Beimel, Ishai, Kushilevitz and Raymond (2002): Improved the communication complexity using constructions related to error-correcting codes.
+- Yekhanin (2008): Obtained a three-query LDC of subexponential length under a number-theoretic conjecture.
+- Efremenko (2009): Removed that conjecture, yielding a three-server PIR scheme with subpolynomial communication.
+- Dvir and Gopi (2015): Showed that related subpolynomial communication could be achieved even with two servers. 
+  Springer Nature Link+1
+The important point: these papers were primarily asking how to make communication smaller as the database grows.
+B. The LDC connection opened a new direction
+This is especially important because you have already studied the LDC-to-PIR conversion.
+
+An LDC solves a related problem:
+- Encode a message into a longer codeword.
+- Recover one message symbol by querying only a small number of codeword positions.
+- Recovery works even when some codeword positions are corrupted.
+Why does this help PIR?
+
+Because the structure of an LDC can be used to construct private queries to multiple servers. The LDC's local recovery structure helps produce a PIR scheme with low communication.
+
+This created a deep connection between:
+1. Private information retrieval.
+2. Locally decodable codes.
+3. Error-correcting codes.
+4. Combinatorics and finite-field constructions.
+The LDC line was particularly interested in how many queries were needed and how long the encoded database had to be.
+
+Notice the difference: LDC-based PIR was not necessarily trying to find the exact capacity of the conventional replicated-message PIR model.
+C. Computational PIR developed independently
+The original information-theoretic single-server result was restrictive: perfect privacy required downloading the entire database.
+
+Researchers therefore explored computational PIR.
+
+The difference is:
+Information-theoretic PIR	Computational PIR
+Privacy holds even against an all-powerful server	Privacy holds against computationally bounded servers
+Often uses multiple non-colluding servers	Can use one server
+Relies on information-theoretic independence	Relies on cryptographic hardness assumptions
+Example: CGKS	Example: Kushilevitz–Ostrovsky
+
+This line eventually led to highly efficient single-server constructions, but it was solving a different privacy model. 
+Cryptology ePrint Archive+1
+
+D. The question of exact capacity became central
+Now we reach the important transition.
+
+Earlier work often asked:
+Can we construct a PIR protocol with communication complexity \(f(n)\)?
+
+The capacity approach asks:
+What is the best possible download rate, even if we allow every possible PIR protocol?
+
+For example, suppose a user wants one message of \(L\) bits.
+
+If the user downloads \(D\) bits in total, define the rate as:
+\[
+R=\frac{L}{D}.
+\]
+
+The capacity is:
+\[
+C=\sup_{\text{valid PIR schemes}}R.
+\]
+
+This changes the mathematical objective.
+
+You now need two things:
+1. Achievability: Construct a scheme that reaches a particular rate.
+2. Converse: Prove that no valid scheme can exceed that rate.
+Sun and Jafar did both for replicated databases. Their result was first available as an arXiv paper in 2016 and was published in IEEE Transactions on Information Theory in 2017. 
+arxiv.org+1
+
+
+Their capacity formula was:
+\[
+\boxed{
+C=\frac{1}{1+\frac1N+\frac1{N^2}+\cdots+
+\frac1{N^{M-1}}}
+}
+\]
+
+This is a much stronger statement than simply presenting a scheme with good communication complexity.
+
+3. Why did capacity take so long?
+There are three important reasons.
+
+First: the models were different.
+
+The original PIR literature often treated a database as a string of \(n\) bits and measured total communication in terms of \(n\).
+
+The capacity formulation treats the database as \(M\) independent messages, each of size \(L\), and studies the download rate as \(L\) becomes large.
+
+These formulations are related, but the capacity question requires a more precise model of message sizes, privacy, decoding and download cost.
+
+Second: a good construction is not a proof of optimality.
+
+Suppose someone constructs a PIR scheme with rate \(0.6\). That establishes that capacity is at least \(0.6\).
+
+But to prove capacity is \(0.6\), they must also prove that no possible scheme can achieve \(0.61\), \(0.7\), or even \(0.99\).
+
+That requires a converse argument. In Sun–Jafar, this involves information inequalities and carefully tracking the interference from undesired messages.
+
+Third: the research community was exploring several different directions.
+
+LDCs, computational cryptography, collusion resistance, secret sharing, and communication complexity all contributed to PIR research. Exact capacity was one particular direction, not the only goal.
+
+4. How these papers fit into your survey
+I would organize your historical understanding like this:
+Foundations: PIR and communication complexity
+
+1995–2002
+- Chor et al. (1995): Original multi-server PIR
+- Ambainis (1997): Improved communication
+- Beimel et al. (2002): Improved constructions and LDC connections
+
+LDC-based PIR breakthroughs
+
+2000s–2015
+- Katz–Trevisan (2000): LDC efficiency and lower bounds
+- Yekhanin (2008): Three-query LDC construction
+- Efremenko (2009): Three-query construction without the conjecture
+- Dvir–Gopi (2015): Two-server subpolynomial PIR
+
+Exact information-theoretic capacity
+
+2016–2018
+- Sun–Jafar (2017): Capacity of replicated PIR
+- Sun–Jafar (2017): Robust and colluding PIR capacity
+- Banawan–Ulukus (2018): Capacity of MDS-coded PIR
+
+One important distinction for your survey: Do not present the LDC-based communication-complexity results as if they were all steps leading directly to Sun–Jafar's capacity formula. They are related branches of PIR research with different objectives and mathematical techniques.
+
+The historical progression is better understood as:
+
+PIR feasibility → communication-efficient constructions → LDC connections and cryptographic alternatives → exact information-theoretic capacity → generalized storage and privacy models.
+
+For your next reading step, I would compare the original CGKS model and Sun–Jafar's model side by side. That will make it clear why the two papers can both be about PIR while asking mathematically differen
